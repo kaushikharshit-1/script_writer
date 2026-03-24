@@ -22,8 +22,8 @@ export function ScriptOutput({ script, isStreaming, onRegenerate }: ScriptOutput
 
   if (!script && !isStreaming) {
     return (
-      <Card className="bg-card border-border p-8 flex flex-col items-center justify-center min-h-[400px] text-center">
-        <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mb-4">
+      <Card className="glass-card p-8 flex flex-col items-center justify-center min-h-[400px] text-center">
+        <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
           <span className="text-3xl">✍️</span>
         </div>
         <h3 className="text-lg font-semibold text-foreground mb-2">
@@ -37,7 +37,7 @@ export function ScriptOutput({ script, isStreaming, onRegenerate }: ScriptOutput
   }
 
   return (
-    <Card className="bg-card border-border p-6 min-h-[400px] flex flex-col">
+    <Card className="glass-card p-6 min-h-[400px] flex flex-col">
       <div className="flex items-center justify-between mb-4 pb-4 border-b border-border">
         <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
           <span className="text-accent">Generated Script</span>

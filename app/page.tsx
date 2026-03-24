@@ -54,9 +54,16 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background relative">
+      {/* Background gradient orbs for glass effect */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-20%] left-[-10%] w-[40%] h-[40%] rounded-full bg-accent/20 blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-accent/10 blur-[150px]" />
+        <div className="absolute top-[40%] right-[20%] w-[30%] h-[30%] rounded-full bg-blue-500/10 blur-[100px]" />
+      </div>
+
       {/* Header */}
-      <header className="border-b border-border">
+      <header className="glass-header sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
@@ -93,8 +100,8 @@ export default function Home() {
       {/* Features */}
       <section className="px-4 pb-8">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-card border border-border rounded-xl p-4 flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center shrink-0">
+          <div className="glass-card rounded-xl p-4 flex items-start gap-3">
+            <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
               <TrendingUp className="w-5 h-5 text-accent" />
             </div>
             <div>
@@ -102,8 +109,8 @@ export default function Home() {
               <p className="text-muted-foreground text-xs">Pattern interrupts every 5-7 seconds</p>
             </div>
           </div>
-          <div className="bg-card border border-border rounded-xl p-4 flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center shrink-0">
+          <div className="glass-card rounded-xl p-4 flex items-start gap-3">
+            <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
               <Zap className="w-5 h-5 text-accent" />
             </div>
             <div>
@@ -111,8 +118,8 @@ export default function Home() {
               <p className="text-muted-foreground text-xs">Attention-grabbing first 3 seconds</p>
             </div>
           </div>
-          <div className="bg-card border border-border rounded-xl p-4 flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center shrink-0">
+          <div className="glass-card rounded-xl p-4 flex items-start gap-3">
+            <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center shrink-0">
               <Clock className="w-5 h-5 text-accent" />
             </div>
             <div>
@@ -127,7 +134,7 @@ export default function Home() {
       <section className="px-4 pb-16">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Form */}
-          <div className="bg-card border border-border rounded-2xl p-6">
+          <div className="glass-card rounded-2xl p-6">
             <h2 className="text-xl font-semibold text-foreground mb-6">
               Create Your Script
             </h2>
