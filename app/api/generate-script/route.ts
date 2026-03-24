@@ -98,8 +98,6 @@ Think like top creators.
 Every script should feel addictive.`
 
 export async function POST(req: Request) {
-  console.log("[v0] GROQ_API_KEY exists:", !!process.env.GROQ_API_KEY)
-  
   if (!process.env.GROQ_API_KEY) {
     return new Response(
       JSON.stringify({ error: "GROQ_API_KEY is not configured" }),
@@ -107,9 +105,13 @@ export async function POST(req: Request) {
     )
   }
 
-  const { topic, tone, inspirationLinks, extraInstructions } = await req.json()
+  const { topic, tone, inspirationLinks, extraInstructions, language } = await req.json()
 
   let userPrompt = `Topic: ${topic}`
+  
+  if (language && language !== "hinglish") {
+    userPrompt += `\n\nOUTPUT LANGUAGE: Write the script in ${language.toUpperCase()} language. Adapt the style naturally for ${language} speakers while maintaining the viral, high-retention format.`
+  }
   
   if (tone) {
     userPrompt += `\n\nTone/Style: ${tone}`

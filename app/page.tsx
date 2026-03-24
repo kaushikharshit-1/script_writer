@@ -3,30 +3,29 @@
 import { useState, useRef } from "react"
 import { ScriptForm } from "@/components/script-form"
 import { ScriptOutput } from "@/components/script-output"
-import { Zap, Youtube, TrendingUp, Clock } from "lucide-react"
+import { LanguageSelector } from "@/components/language-selector"
+import { Zap, TrendingUp, Clock } from "lucide-react"
 
 export default function Home() {
   const [script, setScript] = useState("")
   const [isLoading, setIsLoading] = useState(false)
-  const lastRequestRef = useRef<{ topic: string; tone: string; inspirationLinks: string; extraInstructions: string } | null>(null)
+  const [language, setLanguage] = useState("hinglish")
+  const lastRequestRef = useRef<{ topic: string; tone: string; inspirationLinks: string; extraInstructions: string; language: string } | null>(null)
 
   const handleGenerate = async (data: { topic: string; tone: string; inspirationLinks: string; extraInstructions: string }) => {
     setIsLoading(true)
     setScript("")
-    lastRequestRef.current = data
+    const requestData = { ...data, language }
+    lastRequestRef.current = requestData
 
     try {
-      console.log("[v0] Starting request with data:", data)
       const response = await fetch("/api/generate-script", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(requestData),
       })
 
-      console.log("[v0] Response status:", response.status)
       if (!response.ok) {
-        const errorText = await response.text()
-        console.error("[v0] Error response:", errorText)
         throw new Error("Failed to generate script")
       }
       if (!response.body) throw new Error("No response body")
@@ -65,9 +64,12 @@ export default function Home() {
             </div>
             <span className="font-semibold text-foreground text-lg">ScriptGen</span>
           </div>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Youtube className="w-4 h-4" />
-            <span>Shorts Script Generator</span>
+          <div className="flex items-center gap-3">
+            <span className="text-sm text-muted-foreground hidden sm:inline">Script Generator</span>
+            <LanguageSelector 
+              selectedLanguage={language} 
+              onLanguageChange={setLanguage} 
+            />
           </div>
         </div>
       </header>
